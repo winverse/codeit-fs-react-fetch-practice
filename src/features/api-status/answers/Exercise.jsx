@@ -11,7 +11,8 @@ export default function Exercise() {
       try {
         const { data } = await fetchPosts();
         setPosts(data);
-      } catch {
+      } catch (error) {
+        console.error(error);
         setError('게시물을 불러오는 데 실패했습니다.');
       } finally {
         setIsLoading(false);
